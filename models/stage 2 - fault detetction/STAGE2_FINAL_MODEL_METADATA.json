@@ -1,0 +1,216 @@
+{
+    "project": "Paderborn Bearing Predictive Maintenance",
+    "stage": "Stage 2",
+    "status": "FROZEN",
+    "model_type": "FINAL_FULL_DATASET_MODEL",
+    "training_scope": "All 26 unhealthy bearings",
+    "training_rows": 14553,
+    "training_bearings": [
+        "KA01",
+        "KA03",
+        "KA04",
+        "KA05",
+        "KA06",
+        "KA07",
+        "KA08",
+        "KA09",
+        "KA15",
+        "KA16",
+        "KA22",
+        "KA30",
+        "KB23",
+        "KB24",
+        "KB27",
+        "KI01",
+        "KI03",
+        "KI04",
+        "KI05",
+        "KI07",
+        "KI08",
+        "KI14",
+        "KI16",
+        "KI17",
+        "KI18",
+        "KI21"
+    ],
+    "feature_count": 35,
+    "feature_columns": [
+        "ses_envelope_mean",
+        "ses_envelope_rms",
+        "ses_envelope_std",
+        "ses_envelope_peak",
+        "ses_envelope_kurtosis",
+        "ses_envelope_crest_factor",
+        "ses_order_centroid",
+        "ses_order_bandwidth",
+        "ses_order_entropy",
+        "ses_dominant_order",
+        "ses_dominant_order_relative_power",
+        "ses_order_0.5_1_relative_power",
+        "ses_order_1_1.5_relative_power",
+        "ses_order_1.5_2_relative_power",
+        "ses_order_2_2.5_relative_power",
+        "ses_order_2.5_3_relative_power",
+        "ses_order_3_4_relative_power",
+        "ses_order_4_5_relative_power",
+        "ses_order_5_6_relative_power",
+        "ses_order_6_8_relative_power",
+        "ses_order_8_10_relative_power",
+        "ses_order_10_12_relative_power",
+        "ses_order_12_15_relative_power",
+        "ses_order_15_20_relative_power",
+        "ses_harmonic_1x_relative_power",
+        "ses_harmonic_2x_relative_power",
+        "ses_harmonic_3x_relative_power",
+        "ses_harmonic_4x_relative_power",
+        "ses_harmonic_5x_relative_power",
+        "ses_harmonic_6x_relative_power",
+        "ses_harmonic_7x_relative_power",
+        "ses_harmonic_8x_relative_power",
+        "ses_harmonic_9x_relative_power",
+        "ses_harmonic_10x_relative_power",
+        "ses_integer_harmonic_energy_1x_10x"
+    ],
+    "feature_source": "Cell 22 squared-envelope SES features",
+    "excluded_features": [
+        "speed",
+        "torque",
+        "force"
+    ],
+    "preprocessing": {
+        "missing_value_imputation": "Median",
+        "scaling": "StandardScaler for Logistic Regression and SVM",
+        "fit_scope": "Entire Stage 2 training dataset"
+    },
+    "approaches": {
+        "2A": {
+            "problem": "Outer vs Inner vs Combined",
+            "target_column": "target_multiclass",
+            "mapping": {
+                "0": "Outer Race",
+                "1": "Inner Race",
+                "2": "Combined"
+            },
+            "selected_model": "Logistic Regression"
+        },
+        "2B": {
+            "problem": "Dominant Outer vs Dominant Inner",
+            "target_column": "target_dominant",
+            "mapping": {
+                "0": "Outer-dominant",
+                "1": "Inner-dominant"
+            },
+            "selected_models": [
+                "Logistic Regression",
+                "SVM"
+            ],
+            "combined_bearing_assignment": {
+                "KB23": {
+                    "dominant_fault": "Inner Race",
+                    "target_dominant": 1
+                },
+                "KB24": {
+                    "dominant_fault": "Inner Race",
+                    "target_dominant": 1
+                },
+                "KB27": {
+                    "dominant_fault": "Outer Race",
+                    "target_dominant": 0
+                }
+            }
+        },
+        "2C": {
+            "problem": "Multilabel Outer + Inner",
+            "target_columns": [
+                "target_outer",
+                "target_inner"
+            ],
+            "mapping": {
+                "0,0": "Neither",
+                "1,0": "Outer",
+                "0,1": "Inner",
+                "1,1": "Combined"
+            },
+            "selected_models": [
+                "Logistic Regression",
+                "SVM"
+            ]
+        }
+    },
+    "frozen_LOBO_results": {
+        "2A_multiclass": {
+            "selected_model": "Logistic Regression",
+            "LOBO_bearing_accuracy": 0.807692,
+            "LOBO_bearing_correct": 21,
+            "LOBO_bearing_total": 26,
+            "LOBO_window_accuracy": 0.686663,
+            "LOBO_window_macro_f1": 0.589676
+        },
+        "2B_dominant": {
+            "selected_models": [
+                "Logistic Regression",
+                "SVM"
+            ],
+            "LogisticRegression": {
+                "LOBO_bearing_accuracy": 0.961538,
+                "LOBO_bearing_correct": 25,
+                "LOBO_bearing_total": 26,
+                "LOBO_window_accuracy": 0.834742,
+                "LOBO_window_f1": 0.832276,
+                "LOBO_window_precision": 0.845543,
+                "LOBO_window_recall": 0.819418
+            },
+            "SVM": {
+                "LOBO_bearing_accuracy": 0.961538,
+                "LOBO_bearing_correct": 25,
+                "LOBO_bearing_total": 26,
+                "LOBO_window_accuracy": 0.820862,
+                "LOBO_window_f1": 0.817705,
+                "LOBO_window_precision": 0.833025,
+                "LOBO_window_recall": 0.802939
+            }
+        },
+        "2C_multilabel": {
+            "selected_models": [
+                "Logistic Regression",
+                "SVM"
+            ],
+            "LogisticRegression": {
+                "LOBO_bearing_exact_accuracy": 0.769231,
+                "LOBO_bearing_correct": 20,
+                "LOBO_bearing_total": 26,
+                "LOBO_window_exact_accuracy": 0.67113,
+                "LOBO_window_macro_f1": 0.484371,
+                "LOBO_window_outer_f1": 0.48927,
+                "LOBO_window_inner_f1": 0.479471,
+                "LOBO_window_hamming_loss": 0.21938
+            },
+            "SVM": {
+                "LOBO_bearing_exact_accuracy": 0.769231,
+                "LOBO_bearing_correct": 20,
+                "LOBO_bearing_total": 26,
+                "LOBO_window_exact_accuracy": 0.639213,
+                "LOBO_window_macro_f1": 0.485321,
+                "LOBO_window_outer_f1": 0.497602,
+                "LOBO_window_inner_f1": 0.473039,
+                "LOBO_window_hamming_loss": 0.233161
+            }
+        }
+    },
+    "random_state": 42,
+    "training_timestamp": "2026-10-07T19:20:46.310199",
+    "software": {
+        "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+        "sklearn": "1.6.1",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "platform": "Linux-6.18.48+-x86_64-with-glibc2.39"
+    },
+    "saved_models": {
+        "stage2_2A_multiclass_logistic_regression": "/kaggle/working/paderborn_fresh/stage2/final_models/stage2_2A_multiclass_logistic_regression.pkl",
+        "stage2_2B_dominant_logistic_regression": "/kaggle/working/paderborn_fresh/stage2/final_models/stage2_2B_dominant_logistic_regression.pkl",
+        "stage2_2B_dominant_svm": "/kaggle/working/paderborn_fresh/stage2/final_models/stage2_2B_dominant_svm.pkl",
+        "stage2_2C_multilabel_logistic_regression": "/kaggle/working/paderborn_fresh/stage2/final_models/stage2_2C_multilabel_logistic_regression.pkl",
+        "stage2_2C_multilabel_svm": "/kaggle/working/paderborn_fresh/stage2/final_models/stage2_2C_multilabel_svm.pkl"
+    }
+}

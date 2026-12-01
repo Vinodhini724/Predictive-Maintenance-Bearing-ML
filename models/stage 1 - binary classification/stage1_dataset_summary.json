@@ -1,0 +1,17 @@
+{
+  "total_windows": 17913,
+  "healthy_windows": 3360,
+  "unhealthy_windows": 14553,
+  "unique_bearings": 32,
+  "ses_features": 35,
+  "operating_conditions": [
+    "N09_M07_F10",
+    "N15_M01_F10",
+    "N15_M07_F04",
+    "N15_M07_F10"
+  ],
+  "windows_by_stage1_class": {
+    "Healthy": 3360,
+    "Unhealthy": 14553
+  }
+}

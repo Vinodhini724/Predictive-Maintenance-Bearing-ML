@@ -1,0 +1,58 @@
+{
+    "experiment": "Final XJTU-SY Health Index and Paderborn Transfer",
+    "frozen_at": "2026-11-27T11:24:03.135720",
+    "files": {
+        "xjtu_lobo_metrics_by_bearing.csv": {
+            "size_bytes": 5702,
+            "sha256": "76c340e0aaacdae4a158ea6dde17d761917a8f789ec4e1f2f08a03ef32408c70"
+        },
+        "xjtu_lobo_summary.csv": {
+            "size_bytes": 570,
+            "sha256": "438c2683ce5d78167851295cb1b6066e689f21126b94cc0c8d1edbfa0dce4203"
+        },
+        "xjtu_lobo_trajectories.csv": {
+            "size_bytes": 4207678,
+            "sha256": "6119013bfdce347e0e4b2595afba5ac133fc7ec5936440c7f2431264850008b2"
+        },
+        "xjtu_lobo_feature_rankings.csv": {
+            "size_bytes": 50403,
+            "sha256": "c6668cdafdd0402c15651b9e861d23d4d34098f312b1d6311e36ac0c83ee688b"
+        },
+        "xjtu_final_feature_rankings.csv": {
+            "size_bytes": 2937,
+            "sha256": "c3ac4153f12e21ce4231b2aa2bcc9a4e36ec677c05046a64fc0cdcad1610d957"
+        },
+        "xjtu_final_health_indices.csv": {
+            "size_bytes": 2481535,
+            "sha256": "0ddd0420db9ef798457013901ccd4da5962a7b69e5a8da473a50382aecf59a54"
+        },
+        "paderborn_extracted_features.csv": {
+            "size_bytes": 2568141,
+            "sha256": "7d8f80d1ad7ff17321fdb2a7344bbf9356d9f702dcadef841b8e2af3508140f8"
+        },
+        "paderborn_transferred_health_indices.csv": {
+            "size_bytes": 2797415,
+            "sha256": "4b9db02e8c25776e7aaf6c70a7d48e8ae0ac19e6df31ee5c99ba952b5816e6d4"
+        },
+        "paderborn_bearing_summary.csv": {
+            "size_bytes": 12302,
+            "sha256": "6e3b4d087c19fa0c1da2190f572e3d59fe5800c551fff2a044ee030e77951ef4"
+        },
+        "paderborn_domain_shift_diagnostics.csv": {
+            "size_bytes": 3657,
+            "sha256": "e3f13c86aa8a0ab7870a2837cd78bb49c5323a171a197ae146faa42ce0626631"
+        },
+        "paderborn_failed_files.csv": {
+            "size_bytes": 119,
+            "sha256": "13e085e20841857edcb1aa026f5589e3bff72dd5647fd2797cd086a1eef0024d"
+        },
+        "final_xjtu_health_index_models.joblib": {
+            "size_bytes": 7316266,
+            "sha256": "6a7c1d9ba3f2f15c234f3a9ac6463c8d0dc257e91279f9069a327a93140205ff"
+        },
+        "final_experiment_summary.json": {
+            "size_bytes": 3800,
+            "sha256": "9b032d64f2d96d013df74e454186d94b09d266d91b55b0acf77425a7554cee95"
+        }
+    }
+}

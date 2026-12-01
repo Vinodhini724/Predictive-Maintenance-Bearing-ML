@@ -1,0 +1,14 @@
+{
+  "Healthy": {
+    "stage1_label": 0,
+    "original_class_id": 0
+  },
+  "Unhealthy": {
+    "stage1_label": 1,
+    "original_classes": {
+      "1": "Outer Race",
+      "2": "Inner Race",
+      "3": "Combined"
+    }
+  }
+}
