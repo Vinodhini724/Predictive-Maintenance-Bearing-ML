@@ -1,0 +1,7 @@
+# Runtime dependencies for Bearing_pipeline.ipynb
+# The notebook explicitly requires scikit-learn 1.6.1 for loading the frozen models.
+scikit-learn==1.6.1
+numpy
+pandas
+joblib
+ipython
