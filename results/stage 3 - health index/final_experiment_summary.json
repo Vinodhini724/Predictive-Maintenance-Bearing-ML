@@ -1,0 +1,119 @@
+{
+  "xjtu_file": "/kaggle/input/datasets/pattuhariharaan/xjtu-handoff/xjtu_experiment_handoff/xjtu_sy_features.csv",
+  "xjtu_rows": 9216,
+  "xjtu_bearings": 15,
+  "paderborn_root": "/kaggle/input/datasets/dippatel03/paderborn-db",
+  "paderborn_mat_files_found": 2560,
+  "paderborn_windows_extracted": 7677,
+  "paderborn_bearings": 32,
+  "paderborn_failed_files": 1,
+  "window_samples": 32768,
+  "target_sampling_frequency_hz": 25600,
+  "window_duration_seconds": 1.28,
+  "baseline_fraction": 0.1,
+  "features": [
+    "mean",
+    "std",
+    "rms",
+    "peak_abs",
+    "peak_to_peak",
+    "mean_abs",
+    "skewness",
+    "kurtosis_excess",
+    "crest_factor",
+    "shape_factor",
+    "impulse_factor",
+    "dominant_frequency_hz",
+    "spectral_centroid_hz",
+    "spectral_bandwidth_hz",
+    "spectral_entropy_bits",
+    "rel_power_0_1000hz"
+  ],
+  "selected_features_by_axis": {
+    "horizontal": [
+      "horizontal_rms",
+      "horizontal_std",
+      "horizontal_mean_abs",
+      "horizontal_peak_to_peak",
+      "horizontal_peak_abs",
+      "horizontal_rel_power_0_1000hz",
+      "horizontal_spectral_entropy_bits",
+      "horizontal_spectral_centroid_hz",
+      "horizontal_spectral_bandwidth_hz"
+    ],
+    "vertical": [
+      "vertical_mean_abs",
+      "vertical_rms",
+      "vertical_std",
+      "vertical_peak_to_peak",
+      "vertical_peak_abs",
+      "vertical_spectral_entropy_bits",
+      "vertical_rel_power_0_1000hz",
+      "vertical_spectral_centroid_hz",
+      "vertical_spectral_bandwidth_hz",
+      "vertical_crest_factor",
+      "vertical_kurtosis_excess",
+      "vertical_shape_factor",
+      "vertical_impulse_factor"
+    ]
+  },
+  "lobo_summary": [
+    {
+      "axis": "horizontal",
+      "method": "baseline_relative",
+      "median_spearman": 0.8819415688980907,
+      "mean_spearman": 0.5688571043029528,
+      "positive_bearing_fraction": 0.8,
+      "bearings_evaluated": 15
+    },
+    {
+      "axis": "horizontal",
+      "method": "isolation_forest",
+      "median_spearman": 0.7280910521756908,
+      "mean_spearman": 0.4377546068888666,
+      "positive_bearing_fraction": 0.7333333333333333,
+      "bearings_evaluated": 15
+    },
+    {
+      "axis": "horizontal",
+      "method": "pca",
+      "median_spearman": 0.8841499884978147,
+      "mean_spearman": 0.6052330899501496,
+      "positive_bearing_fraction": 0.8666666666666667,
+      "bearings_evaluated": 15
+    },
+    {
+      "axis": "vertical",
+      "method": "baseline_relative",
+      "median_spearman": 0.8193868052300789,
+      "mean_spearman": 0.5357506267846261,
+      "positive_bearing_fraction": 0.7333333333333333,
+      "bearings_evaluated": 15
+    },
+    {
+      "axis": "vertical",
+      "method": "isolation_forest",
+      "median_spearman": 0.7212157809983898,
+      "mean_spearman": 0.6469673448349142,
+      "positive_bearing_fraction": 0.9333333333333333,
+      "bearings_evaluated": 15
+    },
+    {
+      "axis": "vertical",
+      "method": "pca",
+      "median_spearman": 0.8868259147953722,
+      "mean_spearman": 0.6158965619540733,
+      "positive_bearing_fraction": 0.8666666666666667,
+      "bearings_evaluated": 15
+    }
+  ],
+  "scientific_limitations": [
+    "XJTU progress is recording-order progress, not RUL.",
+    "The first 10 percent of each training bearing is assumed to be a healthy reference.",
+    "Paderborn files and windows are not treated as chronological run-to-failure trajectories.",
+    "Paderborn HI is exploratory cross-domain transfer, not a validated degradation label.",
+    "Paderborn HI is not failure probability and is not an RUL estimate.",
+    "Sigmoid calibration avoids hard clipping but cannot remove domain shift.",
+    "One Paderborn vibration channel is mapped separately through XJTU horizontal and vertical models; these are alternative mappings."
+  ]
+}

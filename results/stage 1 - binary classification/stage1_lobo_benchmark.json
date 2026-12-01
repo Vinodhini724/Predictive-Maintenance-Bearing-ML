@@ -1,0 +1,16 @@
+{
+  "benchmark_name": "LOBO unseen-bearing validation",
+  "protocol": "Each bearing completely hidden during testing",
+  "hidden_bearings": 32,
+  "correctly_classified": 27,
+  "bearing_accuracy": 0.84375,
+  "bearing_accuracy_percent": 84.375,
+  "failed_bearings": [
+    "K002",
+    "K004",
+    "K005",
+    "KA22",
+    "KI05"
+  ],
+  "note": "Five bearings were misclassified. These are retained as genuine failure-analysis cases and were not used to tune the final model."
+}
