@@ -1,0 +1,14 @@
+UPLOAD NOTES
+============
+
+This package contains:
+- 4 stage review/documentation notebooks (01-04)
+- the existing final integrated inference notebook (05)
+- README, reproducibility, data preparation, model inventory and Stage 4 rule documentation
+- selected genuine result/configuration artifacts copied from the three supplied frozen ZIPs
+
+Important:
+The stage review notebooks summarize existing artifacts; they do not retrain the original models or recreate the original LOBO folds.
+Stage 2 metrics are read from STAGE2_FINAL_MODEL_METADATA.json.
+No synthetic confusion matrices are included.
+The three original model ZIPs should be extracted into models/stage1, models/stage2 and models/stage3 in your GitHub repository. The full raw Paderborn and XJTU-SY datasets are not included here.
