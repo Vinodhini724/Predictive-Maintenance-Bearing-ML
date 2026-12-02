@@ -1,14 +1,107 @@
-UPLOAD NOTES
-============
+GITHUB UPLOAD NOTES — UPDATED RAW-DATA PIPELINE
+================================================
 
-This package contains:
-- 4 stage review/documentation notebooks (01-04)
-- the existing final integrated inference notebook (05)
-- README, reproducibility, data preparation, model inventory and Stage 4 rule documentation
-- selected genuine result/configuration artifacts copied from the three supplied frozen ZIPs
+Repository:
+https://github.com/Vinodhini724/Predictive-Maintenance-Bearing-ML
 
-Important:
-The stage review notebooks summarize existing artifacts; they do not retrain the original models or recreate the original LOBO folds.
-Stage 2 metrics are read from STAGE2_FINAL_MODEL_METADATA.json.
-No synthetic confusion matrices are included.
-The three original model ZIPs should be extracted into models/stage1, models/stage2 and models/stage3 in your GitHub repository. The full raw Paderborn and XJTU-SY datasets are not included here.
+IMPORTANT: Do not delete the repository or re-upload it from scratch. Update
+individual files in the existing repository so GitHub preserves commit history.
+
+1. REPLACE / ADD DOCUMENTATION
+------------------------------
+Replace the repository-root README.md with the README.md supplied here.
+Replace the repository-root requirements.txt with the requirements.txt supplied
+here.
+Add UPLOAD_NOTES.txt to the repository root (this file).
+
+If REPRODUCIBILITY.md already exists, update it to match the current raw-data
+pipeline and retain the explicit "not yet independently reproduced" status
+until a clean run has actually been completed. Do not state that a clean run
+was performed based only on syntax checks.
+
+2. INTEGRATED NOTEBOOK
+----------------------
+Use the latest notebook:
+Bearing_pipeline_RAW_FEATURE_EXTRACTION_NO_SUMMARY_CSV.ipynb
+
+Recommended repository destination/name:
+notebooks/05_Integrated_Bearing_Pipeline.ipynb
+
+This is the version that:
+- extracts Stage 1/2 features from raw Paderborn MAT recordings;
+- extracts Stage 3 transfer features from raw Paderborn MAT recordings;
+- rebuilds the Stage 3 Paderborn reference distribution from all discovered
+  raw MAT recordings;
+- does not require cell22_squared_envelope_features.csv, metadata.csv,
+  paderborn_extracted_features.csv, or paderborn_bearing_summary.csv;
+- uses frozen model artifacts and does not retrain them.
+
+Do not upload the older CSV-dependent integrated notebook under the same
+"final" name. If you retain it for history, clearly label it as a legacy
+CSV-based version and do not direct users to it as the current pipeline.
+
+3. MODEL BUNDLE
+---------------
+Upload FINAL_BEARING_PIPELINE_MODELS.zip to the repository under:
+models/FINAL_BEARING_PIPELINE_MODELS.zip
+
+The notebook searches recursively for the six required model/config filenames
+inside the attached Kaggle input. The ZIP should contain:
+  stage1/stage1_svm_pipeline.joblib
+  stage1/stage1_model_config.json
+  stage1/stage1_bearing_labels.csv  (optional overlap audit)
+  stage2/stage2_2A_multiclass_logistic_regression.pkl
+  stage2/STAGE2_FINAL_MODEL_METADATA.json
+  stage3/final_xjtu_health_index_models.joblib
+
+Do not replace the ZIP with the three older separate model ZIPs unless the
+notebook's loading logic is changed accordingly.
+
+4. STAGE TRAINING NOTEBOOKS
+---------------------------
+Keep the separate Stage 1, Stage 2 and Stage 3 training notebooks in notebooks/.
+Use clear names, for example:
+  01_Stage1_Training.ipynb
+  02_Stage2_Training.ipynb
+  03_Stage3_Health_Index.ipynb
+
+These notebooks document model development. They are not needed to run the
+integrated inference notebook when the frozen model bundle is attached.
+
+5. DO NOT UPLOAD THESE AS REQUIRED INFERENCE INPUTS
+---------------------------------------------------
+The current integrated notebook does not need the older processed feature
+CSVs or Stage 3 summary CSV. In particular, do not list these as required:
+  cell22_squared_envelope_features.csv
+  metadata.csv
+  paderborn_extracted_features.csv
+  paderborn_bearing_summary.csv
+
+They may be retained in a separate experiment/results area if they are useful
+for audit purposes, but the README must not describe them as dependencies of
+the current raw-data inference notebook.
+
+6. KAGGLE INPUTS REQUIRED FOR A RUN
+-----------------------------------
+Attach exactly the intended Paderborn raw MAT dataset and the model bundle ZIP
+as Kaggle inputs. Avoid duplicate copies of the Paderborn dataset: the notebook
+recursively discovers all MAT files under /kaggle/input and rebuilds the Stage
+3 reference distribution from all discovered recordings. A changed reference
+cohort can change the reported percentiles.
+
+Edit BEARING_IDS_TO_RUN in the notebook to exactly five distinct IDs present in
+the raw dataset. Run from top to bottom. Inspect extraction warnings and the
+reported Stage 3 reference cohort count.
+
+7. GIT COMMIT SUGGESTION
+------------------------
+Commit message:
+"Update documentation and integrated raw-data pipeline"
+
+8. VALIDATION STATUS
+--------------------
+The latest notebook was checked for valid notebook structure and Python syntax.
+It has NOT been run end-to-end against the raw Paderborn MAT dataset in this
+working environment. Do not claim full end-to-end reproduction until it has
+been run successfully from a clean Kaggle session and the outputs have been
+checked.

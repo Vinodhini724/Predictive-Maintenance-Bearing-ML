@@ -1,7 +1,10 @@
-# Runtime dependencies for Bearing_pipeline.ipynb
-# The notebook explicitly requires scikit-learn 1.6.1 for loading the frozen models.
+# Python dependencies for the Stage 1-3 experiment notebooks and integrated pipeline.
+# Frozen estimators were serialized with scikit-learn 1.6.1; keep this version fixed.
 scikit-learn==1.6.1
 numpy
 pandas
+scipy
 joblib
+matplotlib
+tqdm
 ipython
