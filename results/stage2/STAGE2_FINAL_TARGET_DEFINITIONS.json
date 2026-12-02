@@ -1,0 +1,42 @@
+{
+    "2A": {
+        "target_column": "target_multiclass",
+        "classes": {
+            "0": "Outer Race",
+            "1": "Inner Race",
+            "2": "Combined"
+        }
+    },
+    "2B": {
+        "target_column": "target_dominant",
+        "classes": {
+            "0": "Outer-dominant",
+            "1": "Inner-dominant"
+        },
+        "combined_assignment": {
+            "KB23": {
+                "dominant_fault": "Inner Race",
+                "target_dominant": 1
+            },
+            "KB24": {
+                "dominant_fault": "Inner Race",
+                "target_dominant": 1
+            },
+            "KB27": {
+                "dominant_fault": "Outer Race",
+                "target_dominant": 0
+            }
+        }
+    },
+    "2C": {
+        "target_columns": [
+            "target_outer",
+            "target_inner"
+        ],
+        "classes": {
+            "10": "Outer",
+            "01": "Inner",
+            "11": "Combined"
+        }
+    }
+}

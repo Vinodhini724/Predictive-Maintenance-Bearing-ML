@@ -1,0 +1,4 @@
+model,hidden_bearings,correctly_classified,bearing_accuracy
+Logistic Regression,32,27,0.84375
+Random Forest,32,27,0.84375
+SVM,32,28,0.875
