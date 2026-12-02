@@ -1,0 +1,4 @@
+,Outer Race,Inner Race,Combined Fault
+Outer Race,12,0,0
+Inner Race,0,11,0
+Combined Fault,1,0,2
